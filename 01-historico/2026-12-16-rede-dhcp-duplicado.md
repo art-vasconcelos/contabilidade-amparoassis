@@ -78,7 +78,7 @@ Claro (cabo, modem em bridge) ─┐
 
 | # | Pendência | Responsável |
 |---|---|---|
-| 1 | **Roteador do Wi-Fi:** configurar em modo AP com DHCP desligado, ou conferir se o cabo do ER605 está na porta WAN. Até lá, desligá-lo resolve, mas derruba o Wi-Fi | Angelo / Artur presencial (aguardando ok) |
+| 1 | **Roteador do Wi-Fi:** configurar em modo AP com DHCP desligado, ou conferir se o cabo do ER605 está na porta WAN. O Angelo confirmou no grupo (09:11) que o DHCP deve ser só do ER605. Até lá, desligá-lo resolve, mas derruba o Wi-Fi | Angelo / Artur presencial (aguardando ok) |
 | 2 | Estações ainda em 192.168.1.x: Debora (ficou sem IP depois do renew; conferir o cabo), AC-LUCI (`d0-94-66-ab-3b-80`) e uma máquina sem reserva (`b8-85-84-b7-84-8e`, identificar) | Lucas, com `ipconfig /release` + `/renew` |
 | 3 | Testar a folha (Folhamatic) numa estação. Se recusar a conexão, conferir se o `pg_hba.conf` libera `192.168.100.0/24` | Artur |
 | 4 | Apagar a entrada ARP estática antiga no servidor (`arp -d 192.168.0.1`) | Artur |
@@ -95,9 +95,10 @@ Por isso, voltaram a funcionar sem ajuste.
    O campo **"Servidor DHCP"** do `ipconfig /all` mostra na hora quem entregou o IP.
 2. Roteador secundário (Wi-Fi) ligado na rede do escritório precisa estar em **modo AP, sem DHCP**.
    Depois de uma queda ou de um reset, ele não pode virar um segundo servidor de IP.
-3. É a **terceira vez** que a falta de nobreak causa incidente (out/2026: boot pelo disco errado e
-   rede `Public`; dez/2026: rede). O nobreak cobrindo servidor, ER605, switch e roteador do Wi-Fi
-   continua sendo a prioridade.
+3. **O escritório já tem nobreak** (SMS, monitorado pelo SMS Power View no servidor), mas o ER605
+   ligou "do zero" às ~07:52. Falta confirmar quais aparelhos estão no nobreak e se a bateria
+   segurou a queda. [VERIFICAR no log do Power View e no log de eventos do Windows do servidor].
+   O ideal é que servidor, ER605, switch e roteador do Wi-Fi estejam todos no nobreak.
 4. O servidor **não foi reiniciado** de propósito: o incidente do disco de boot ainda está aberto
    (ver `2026-10-incidente-boot-ssd-antigo.md`).
 5. Registrar a topologia da rede na ficha. A faixa tinha mudado (0.x → 100.x) sem registro aqui.

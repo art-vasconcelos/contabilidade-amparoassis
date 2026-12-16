@@ -61,9 +61,10 @@
    do sistema da folha; registrar e não mexer sem a aprovação dele.
 6. **Dois clones prontos para dar boot na mesma máquina.** Em out/2026 o servidor subiu pelo
    SSD antigo depois de uma queda de energia. Ver `01-historico/2026-10-incidente-boot-ssd-antigo.md`.
-7. **Desligamentos inesperados frequentes** (09, 13 e 16/10/2026). **Sem nobreak, e bateria
-   da placa-mãe possivelmente fraca.** Os dois estão em compra pelo
-   escritório (out/2026).
+7. **Desligamentos inesperados frequentes** (09, 13 e 16/10/2026). Bateria da placa-mãe
+   possivelmente fraca [VERIFICAR se foi trocada]. **Nobreak instalado** (SMS, com o SMS Power View no
+   servidor). Quais aparelhos ele cobre e qual a autonomia: [VERIFICAR]. Na queda de 16/12/2026 o
+   ER605 desligou.
 8. **Segundo servidor DHCP na rede.** O roteador do Wi-Fi passou a entregar IPs 192.168.1.x depois
    da queda de energia de 16/12/2026, deixando o servidor e parte das estações sem rede. Ver
    `01-historico/2026-12-16-rede-dhcp-duplicado.md`.
