@@ -43,6 +43,9 @@ Material interno fica em **Markdown**.
 
 ## Próximos passos (retomar daqui)
 
+0. **Rede (16/12/2026):** corrigir o roteador do Wi-Fi (modo AP, sem DHCP) e as estações que ficaram
+   em 192.168.1.x. Testar a folha. Pendências em `01-historico/2026-12-16-rede-dhcp-duplicado.md`.
+   Visita presencial cobrada, se o escritório aprovar.
 0. **Prioridade: incidente do SSD antigo.** Seguir `02-tecnico/incidente-boot-ssd-antigo/roteiro.md`
    quando a Natalia liberar o servidor. Bateria da placa-mãe e nobreak estão em compra.
 1. Abrir o formulário no Excel e conferir o visual antes de enviar (a planilha não pôde ser

@@ -40,8 +40,13 @@
 | Banco de dados | PostgreSQL 10 |
 | Backup | HD externo ligado direto no servidor · conteúdo copiado [VERIFICAR] |
 | Estações | Cerca de 10 computadores, além do servidor |
-| Acesso remoto | AnyDesk · IDs [VER COFRE] |
-| Rede do servidor | IP 192.168.0.101 por DHCP (roteador 192.168.0.1) · reserva de IP: [VERIFICAR] · tipo de rede deve ser `Private` |
+| Acesso remoto | AnyDesk e TeamViewer (servidor e máquina do Lucas) · IDs [VER COFRE] |
+| Internet | Dois links: Claro (cabo, modem em bridge) na WAN e uma 2ª operadora (PPPoE) na WAN/LAN1 do ER605 |
+| Roteador principal | TP-Link ER605 (Omada) · gateway e DHCP da rede `192.168.100.0/24` · configurado pelo Angelo (TI) · senha [VER COFRE] |
+| Reservas de IP | Todos os aparelhos têm reserva no ER605 (Network → LAN → Address Reservation) |
+| Rede do servidor | `AC-SERVIDOR` · IP **192.168.100.200** por DHCP com reserva no ER605 · tipo de rede deve ser `Private` · unidades das estações usam o nome `\\AC-SERVIDOR` |
+| Roteador do Wi-Fi | Reserva "Roteador" (.250) no ER605 · deve ficar em modo AP, sem DHCP. Em dez/2026 entregou IPs 192.168.1.x na rede [VERIFICAR correção] |
+| Rede antiga | 192.168.0.x (o próprio ER605 era o 192.168.0.1) · migrada para 100.x pelo Angelo · data [VERIFICAR] |
 | Sistema operacional | Barra de tarefas aparenta Windows 11: confirmar com `winver` [VERIFICAR] |
 
 ## Riscos já identificados
@@ -59,6 +64,9 @@
 7. **Desligamentos inesperados frequentes** (09, 13 e 16/10/2026). **Sem nobreak, e bateria
    da placa-mãe possivelmente fraca.** Os dois estão em compra pelo
    escritório (out/2026).
+8. **Segundo servidor DHCP na rede.** O roteador do Wi-Fi passou a entregar IPs 192.168.1.x depois
+   da queda de energia de 16/12/2026, deixando o servidor e parte das estações sem rede. Ver
+   `01-historico/2026-12-16-rede-dhcp-duplicado.md`.
 
 Detalhes de cada atendimento: ver `01-historico/`.
 
