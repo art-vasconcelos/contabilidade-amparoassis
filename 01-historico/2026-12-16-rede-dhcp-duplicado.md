@@ -25,8 +25,10 @@ Cada máquina que pediu IP depois disso ficou com o primeiro que respondeu. O se
 `192.168.1.101` às 02:05 e ficou isolado: sem internet e fora da faixa das estações que estavam
 no ER605.
 
-Ainda não se sabe se o roteador voltou à configuração de fábrica ou se um cabo está numa porta
-LAN dele em vez da WAN. [VERIFICAR no local]
+**Confirmado pelo Angelo (09:40):** o roteador do Wi-Fi (**Mercury**) saiu do modo AP e **voltou à
+configuração de fábrica**. Ele não responde nem no IP de fábrica nem no configurado, e precisa ser
+reconfigurado presencialmente. A senha é a mesma do ER605 [VER COFRE]. Pelo mapa do Angelo, ele não
+aparece no desenho porque deveria ser "transparente" na rede, em modo AP.
 
 **Não foi uma queda longa de energia.** O nobreak (SMS, monitorado pelo portal Alerta 24H) **não
 registrou nenhum evento em 16/12**: o último foi em 15/12, às 19:30. A explicação mais provável é
@@ -49,11 +51,16 @@ oscilação.
 
 ## Topologia levantada
 
+Mapa oficial do Angelo: `00-cliente/mapa-rede-2026-12.pdf`.
+
 ```
-Claro (cabo, modem em bridge) ─┐
-                               ├─ TP-Link ER605 (dual WAN) ── LAN 192.168.100.0/24 ── switch ── estações, servidor,
-2º link (fibra, PPPoE) ────────┘                                                         impressoras, DVR, alarme, ponto
-                                                                └── roteador do Wi-Fi (reserva .250)
+Modem Claro (bridge) ──────┐
+                           ├─ TP-Link ER605 (192.168.100.1) ── Switch 24 portas (quadro de energia)
+Modem NetCintra (bridge) ──┘                                     ├─ Sala da Frente: Lucas, Mauro (+ impressora), Debora, Brother .152
+                                                                 ├─ Sala do Meio: Luciana (+ Epson USB), Luci
+                                                                 ├─ Sala do Fundo: Thais, Natalia, Brother .151
+                                                                 └─ (fora do mapa) servidor .200, DVR .100, alarme .150,
+                                                                    ponto .199, roteador Wi-Fi Mercury em modo AP (.250)
 ```
 
 - **ER605** (Omada, firmware 2.2.5): gateway `192.168.100.1`, DHCP ligado, **reserva de IP para
@@ -98,13 +105,14 @@ Claro (cabo, modem em bridge) ─┐
 
 | # | Pendência | Responsável |
 |---|---|---|
-| 1 | **Roteador do Wi-Fi:** configurar em modo AP com DHCP desligado, ou conferir se o cabo do ER605 está na porta WAN. O Angelo confirmou no grupo (09:11) que o DHCP deve ser só do ER605. Até lá, desligá-lo resolve, mas derruba o Wi-Fi | Angelo / Artur presencial (aguardando ok) |
+| 1 | **Roteador do Wi-Fi (Mercury):** voltou à configuração de fábrica (confirmado pelo Angelo). Reconfigurar presencialmente em **modo AP, sem DHCP**. Até lá, **desligá-lo da tomada** evita que as máquinas peguem 192.168.1.x de novo, mas derruba o Wi-Fi | Artur presencial (aguardando ok) |
 | 2 | Estações ainda em 192.168.1.x: Debora (ficou sem IP depois do renew; conferir o cabo), AC-LUCI (`d0-94-66-ab-3b-80`) e uma máquina sem reserva (`b8-85-84-b7-84-8e`, identificar) | Lucas, com `ipconfig /release` + `/renew` |
 | 3 | Testar a folha (Folhamatic) numa estação. Se recusar a conexão, conferir se o `pg_hba.conf` libera `192.168.100.0/24` | Artur |
 | 4 | Apagar a entrada ARP estática antiga no servidor (`arp -d 192.168.0.1`) | Artur |
 | 5 | Possível conflito no `.199`: reserva "PC-Reserva", mas quem respondeu nesse IP foi o relógio de ponto (IRep) | Angelo |
 | 6 | Faxina nas reservas: nomes que não batem com as máquinas (ex.: AC-THAIS reservada no .101, mas vista no .114 com outro MAC) | Angelo |
 | 7 | Pedir ao Lucas para trocar a senha do TeamViewer da máquina dele (foi enviada pelo WhatsApp) | Lucas |
+| 9 | **Antes de reiniciar as máquinas** (sugestão do Angelo: no almoço), desligar o Mercury. Senão elas podem pegar IP dele de novo. **Não reiniciar o servidor** | Lucas |
 | 8 | **Nobreak:** conferir quais aparelhos estão ligados nele e, se a potência permitir, passar o ER605, o switch e o roteador do Wi-Fi para o nobreak. Registrar o modelo e a autonomia | Artur presencial |
 
 As unidades mapeadas das estações (X:, Y:, Z:) usam o **nome** `\\AC-SERVIDOR`, e não o IP.

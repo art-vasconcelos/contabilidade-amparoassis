@@ -41,11 +41,12 @@
 | Backup | HD externo ligado direto no servidor · conteúdo copiado [VERIFICAR] |
 | Estações | Cerca de 10 computadores, além do servidor |
 | Acesso remoto | AnyDesk e TeamViewer (servidor e máquina do Lucas) · IDs [VER COFRE] |
-| Internet | Dois links: Claro (cabo, modem em bridge) na WAN e uma 2ª operadora (PPPoE) na WAN/LAN1 do ER605 |
+| Internet | Dois links: Claro (modem em bridge) na WAN e NetCintra (modem em bridge, PPPoE no ER605) na WAN/LAN1 |
+| Mapa da rede | `00-cliente/mapa-rede-2026-12.pdf` (feito pelo Angelo): ER605 → switch de 24 portas no quadro de energia → estações das 3 salas |
 | Roteador principal | TP-Link ER605 (Omada) · gateway e DHCP da rede `192.168.100.0/24` · configurado pelo Angelo (TI) · senha [VER COFRE] |
 | Reservas de IP | Todos os aparelhos têm reserva no ER605 (Network → LAN → Address Reservation) |
 | Rede do servidor | `AC-SERVIDOR` · IP **192.168.100.200** por DHCP com reserva no ER605 · tipo de rede deve ser `Private` · unidades das estações usam o nome `\\AC-SERVIDOR` |
-| Roteador do Wi-Fi | Reserva "Roteador" (.250) no ER605 · deve ficar em modo AP, sem DHCP. Em dez/2026 entregou IPs 192.168.1.x na rede [VERIFICAR correção] |
+| Roteador do Wi-Fi | Mercury · reserva "Roteador" (.250) no ER605 · deve ficar em modo AP, sem DHCP · senha igual à do ER605 [VER COFRE]. Em 16/12/2026 voltou à configuração de fábrica e entregou IPs 192.168.1.x [VERIFICAR reconfiguração] |
 | Rede antiga | 192.168.0.x (o próprio ER605 era o 192.168.0.1) · migrada para 100.x pelo Angelo · data [VERIFICAR] |
 | Sistema operacional | Barra de tarefas aparenta Windows 11: confirmar com `winver` [VERIFICAR] |
 
