@@ -16,17 +16,36 @@ As estações sem rede não acessavam as pastas do servidor.
 
 ## Causa
 
-Com a queda de energia de madrugada, o **roteador do Wi-Fi** (reserva "Roteador" no ER605, MAC
+De madrugada (~02:05), o **roteador do Wi-Fi** (reserva "Roteador" no ER605, MAC
 WAN `38-6B-1C-55-9C-0E` / LAN `38-6B-1C-55-9C-0D`) passou a entregar IPs **192.168.1.x** na rede
 do escritório, com ele mesmo (192.168.1.1) como gateway e **sem internet**. A rede passou a ter
 **dois servidores DHCP**: o ER605 (192.168.100.x, correto) e esse roteador.
 
-Cada máquina que pediu IP depois da queda ficou com o primeiro que respondeu. O servidor pegou
+Cada máquina que pediu IP depois disso ficou com o primeiro que respondeu. O servidor pegou
 `192.168.1.101` às 02:05 e ficou isolado: sem internet e fora da faixa das estações que estavam
 no ER605.
 
 Ainda não se sabe se o roteador voltou à configuração de fábrica ou se um cabo está numa porta
 LAN dele em vez da WAN. [VERIFICAR no local]
+
+**Não foi uma queda longa de energia.** O nobreak (SMS, monitorado pelo portal Alerta 24H) **não
+registrou nenhum evento em 16/12**: o último foi em 15/12, às 19:30. A explicação mais provável é
+que o roteador do Wi-Fi e o ER605 **não estejam ligados no nobreak** e tenham reiniciado por uma
+oscilação curta, ou que tenham sido religados manualmente. O ER605 foi religado às ~07:52.
+[VERIFICAR no local o que está ligado no nobreak]
+
+Oscilações registradas pelo nobreak nos dias anteriores, todas seguradas por ele:
+
+| Data | Hora | Duração |
+|---|---|---|
+| 13/12 | 11:07 | < 1 min |
+| 13/12 | 18:06 | < 1 min |
+| 14/12 | 17:50 | < 1 min |
+| 15/12 | 06:59 | < 1 min |
+| 15/12 | 19:29 → 19:30 | ~1 min |
+
+A energia do escritório oscila quase todo dia. Qualquer aparelho fora do nobreak reinicia a cada
+oscilação.
 
 ## Topologia levantada
 
@@ -51,7 +70,8 @@ Claro (cabo, modem em bridge) ─┐
 
 | Hora | Evento |
 |---|---|
-| ~02:05 | Queda de energia. O servidor recebe `192.168.1.101` do roteador do Wi-Fi |
+| 15/12 19:30 | Último evento do nobreak (energia recuperada depois de ~1 min em bateria) |
+| ~02:05 | O roteador do Wi-Fi reinicia e passa a entregar IPs. O servidor recebe `192.168.1.101` dele. O nobreak não registra nada |
 | 06:47 | O PC do Lucas recebe IP do ER605 (100.107) |
 | ~07:52 | O ER605 é religado (log sem data, "2018-01-01", até 07:59 · 22 min ligado às 08:16) |
 | 07:59 | O ER605 recusa o pedido do servidor para manter o IP 1.101 |
@@ -85,6 +105,7 @@ Claro (cabo, modem em bridge) ─┐
 | 5 | Possível conflito no `.199`: reserva "PC-Reserva", mas quem respondeu nesse IP foi o relógio de ponto (IRep) | Angelo |
 | 6 | Faxina nas reservas: nomes que não batem com as máquinas (ex.: AC-THAIS reservada no .101, mas vista no .114 com outro MAC) | Angelo |
 | 7 | Pedir ao Lucas para trocar a senha do TeamViewer da máquina dele (foi enviada pelo WhatsApp) | Lucas |
+| 8 | **Nobreak:** conferir quais aparelhos estão ligados nele e, se a potência permitir, passar o ER605, o switch e o roteador do Wi-Fi para o nobreak. Registrar o modelo e a autonomia | Artur presencial |
 
 As unidades mapeadas das estações (X:, Y:, Z:) usam o **nome** `\\AC-SERVIDOR`, e não o IP.
 Por isso, voltaram a funcionar sem ajuste.
@@ -95,10 +116,10 @@ Por isso, voltaram a funcionar sem ajuste.
    O campo **"Servidor DHCP"** do `ipconfig /all` mostra na hora quem entregou o IP.
 2. Roteador secundário (Wi-Fi) ligado na rede do escritório precisa estar em **modo AP, sem DHCP**.
    Depois de uma queda ou de um reset, ele não pode virar um segundo servidor de IP.
-3. **O escritório já tem nobreak** (SMS, monitorado pelo SMS Power View no servidor), mas o ER605
-   ligou "do zero" às ~07:52. Falta confirmar quais aparelhos estão no nobreak e se a bateria
-   segurou a queda. [VERIFICAR no log do Power View e no log de eventos do Windows do servidor].
-   O ideal é que servidor, ER605, switch e roteador do Wi-Fi estejam todos no nobreak.
+3. **O nobreak está funcionando, mas pode não estar protegendo a rede.** Ele segurou 5 oscilações
+   em 3 dias e não registrou nada em 16/12, mas o roteador do Wi-Fi e o ER605 reiniciaram. Os
+   aparelhos de rede (ER605, switch e roteador do Wi-Fi) precisam estar no nobreak junto com o
+   servidor. O portal Alerta 24H (SMS) mostra o histórico de eventos do nobreak.
 4. O servidor **não foi reiniciado** de propósito: o incidente do disco de boot ainda está aberto
    (ver `2026-10-incidente-boot-ssd-antigo.md`).
 5. Registrar a topologia da rede na ficha. A faixa tinha mudado (0.x → 100.x) sem registro aqui.

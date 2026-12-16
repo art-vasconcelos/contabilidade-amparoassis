@@ -63,8 +63,10 @@
    SSD antigo depois de uma queda de energia. Ver `01-historico/2026-10-incidente-boot-ssd-antigo.md`.
 7. **Desligamentos inesperados frequentes** (09, 13 e 16/10/2026). Bateria da placa-mãe
    possivelmente fraca [VERIFICAR se foi trocada]. **Nobreak instalado** (SMS, com o SMS Power View no
-   servidor). Quais aparelhos ele cobre e qual a autonomia: [VERIFICAR]. Na queda de 16/12/2026 o
-   ER605 desligou.
+   servidor e alertas pelo portal Alerta 24H, na conta do Angelo). A energia oscila quase todo dia
+   (5 oscilações de até 1 min entre 13 e 15/12/2026, todas seguradas pelo nobreak). Em 16/12/2026 o
+   nobreak não registrou nada, mas o roteador do Wi-Fi e o ER605 reiniciaram. Provavelmente os
+   aparelhos de rede **não estão no nobreak**. Cobertura e autonomia: [VERIFICAR no local].
 8. **Segundo servidor DHCP na rede.** O roteador do Wi-Fi passou a entregar IPs 192.168.1.x depois
    da queda de energia de 16/12/2026, deixando o servidor e parte das estações sem rede. Ver
    `01-historico/2026-12-16-rede-dhcp-duplicado.md`.
